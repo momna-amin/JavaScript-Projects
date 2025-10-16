@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E-Commerce Add To Cart System</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>🛒 Modern E-Commerce Add To Cart System</header>
+
+  <!-- Product Section -->
+  <section id="products">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="Laptop">
+      <div class="product-info">
+        <h3>Laptop</h3>
+        <p class="price">$1000</p>
+        <button onclick="addToCart('Laptop', 1000)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://www.action.pk/cdn/shop/files/p9-wireless-bluetooth-headphones-random-colors-5_2048x.webp?v=1730371051" alt="Headphones">
+      <div class="product-info">
+        <h3>Headphones</h3>
+        <p class="price">$150</p>
+        <button onclick="addToCart('Headphones', 150)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:240,cw:1440,ch:1080,q:80,w:1440/hCRdPyJYmtJxCz4sNYM8Ed.jpg" alt="Mouse">
+      <div class="product-info">
+        <h3>Mouse</h3>
+        <p class="price">$50</p>
+        <button onclick="addToCart('Mouse', 50)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://www.hp.com/us-en/shop/app/assets/images/uploads/prod/How%20to%20Clean%20a%20Computer%20Keyboard1646149371308147.jpg" alt="Keyboard">
+      <div class="product-info">
+        <h3>Keyboard</h3>
+        <p class="price">$80</p>
+        <button onclick="addToCart('Keyboard', 80)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Section -->
+  <section id="cartSection">
+    <h2>🛍️ Your Shopping Cart</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price ($)</th>
+          <th>Quantity</th>
+          <th>Total ($)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cartBody"></tbody>
+    </table>
+    <p id="total">Total: $0</p>
+  </section>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>

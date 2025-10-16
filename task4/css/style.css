@@ -1,0 +1,147 @@
+/* ======= Animated Gradient Background ======= */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(270deg, #2575fc, #6a11cb, #ff758c);
+  background-size: 600% 600%;
+  animation: gradientShift 12s ease infinite;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ======= Container Styling (Glassmorphism) ======= */
+.container {
+  width: 90%;
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  padding: 30px;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+h1 {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* ======= Form Styling ======= */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: #00eaff;
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 234, 255, 0.6);
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #0072ff, #00c6ff);
+}
+
+#resetBtn {
+  background: linear-gradient(135deg, #ff4b2b, #ff416c);
+}
+
+#resetBtn:hover {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+/* ======= Table Styling ======= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  text-align: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+th {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+tr:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transition: 0.3s;
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #ff1a1a, #ff4d4d);
+}
+
+/* ======= Total & Filter ======= */
+#total {
+  text-align: right;
+  font-weight: 600;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+#filter {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+#filter:focus {
+  border-color: #00eaff;
+}
+
+/* ======= Responsive ======= */
+@media (max-width: 700px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}

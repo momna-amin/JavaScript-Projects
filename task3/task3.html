@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Form Builder & Validator</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="container" id="container">
+    <button class="toggle-btn" onclick="toggleMode()">🌗 Mode</button>
+    <h1>Dynamic Form Builder</h1>
+
+    <div id="buttonArea">
+      <button class="btn" onclick="addField('text')">Add Text Field</button>
+      <button class="btn" onclick="addField('email')">Add Email Field</button>
+      <button class="btn" onclick="addField('dropdown')">Add Dropdown</button>
+    </div>
+
+    <form id="formArea"></form>
+    <button class="btn" id="submitBtn" onclick="validateForm(event)">Submit</button>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
