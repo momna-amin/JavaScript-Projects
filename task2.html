@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat App Interface</title>
+<style>
+  /* Background Gradient Animation */
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(-45deg, #007bff, #00bcd4, #ff4081, #673ab7);
+    background-size: 400% 400%;
+    animation: bgMove 8s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /*  Chat Container */
+  .chat-container {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+
+  header {
+    background: rgba(0,0,0,0.3);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  /*  Message Area */
+  .chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-behavior: smooth;
+  }
+
+  .message {
+    padding: 10px 15px;
+    border-radius: 20px;
+    max-width: 70%;
+    animation: fadeIn 0.3s ease;
+    font-size: 0.95rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /*  User Message (Right) */
+  .user {
+    align-self: flex-end;
+    background: linear-gradient(90deg, #00bcd4, #2196f3);
+    color: white;
+    box-shadow: 0px 4px 10px rgba(0,188,212,0.4);
+  }
+
+  /*  Bot Message (Left) */
+  .bot {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    box-shadow: 0px 4px 10px rgba(255,255,255,0.3);
+  }
+
+  /*  Input Area */
+  .input-area {
+    display: flex;
+    padding: 12px;
+    background: rgba(0,0,0,0.2);
+    border-top: 1px solid rgba(255,255,255,0.3);
+  }
+
+  input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding-left: 15px;
+    background: rgba(255,255,255,0.8);
+  }
+
+  button {
+    background: linear-gradient(90deg, #ff4081, #ff9800);
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background: linear-gradient(90deg, #ff9800, #ff4081);
+  }
+
+  /*  Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.4);
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <header>💬 Chat App Interface</header>
+  
+  <div class="chat-box" id="chatBox">
+    <!-- Messages appear here -->
+  </div>
+  
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  // Message Constructor
+  function Message(text, sender) {
+    this.text = text;
+    this.sender = sender;
+  }
+
+  let messages = []; // Store messages in array
+
+  // Send Message Function
+  function sendMessage() {
+    try {
+      const input = document.getElementById("userInput");
+      const messageText = input.value.trim();
+      if (!messageText) throw "Message cannot be empty!";
+
+      // Create user message
+      const userMessage = new Message(messageText, "User");
+      messages.push(userMessage);
+      displayMessage(userMessage);
+
+      input.value = "";
+
+      // Simulate Bot Reply
+      setTimeout(() => {
+        const replies = [
+          "That's interesting! 😊",
+          "Tell me more!",
+          "I'm just a bot, but I love chatting!",
+          "Sounds great!",
+          "Wow! 😮",
+          "Can you explain more?"
+        ];
+        const replyText = replies[Math.floor(Math.random() * replies.length)];
+        const botMessage = new Message(replyText, "Bot");
+        messages.push(botMessage);
+        displayMessage(botMessage);
+      }, 1000);
+
+    } catch (err) {
+      alert("Error: " + err);
+    }
+  }
+
+  // Display Messages in Chat Box
+  function displayMessage(msg) {
+    const chatBox = document.getElementById("chatBox");
+    const msgDiv = document.createElement("div");
+    msgDiv.classList.add("message");
+    msgDiv.classList.add(msg.sender === "User" ? "user" : "bot");
+    msgDiv.innerText = msg.text;
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight; // auto-scroll
+  }
+</script>
+</body>
+</html>

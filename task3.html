@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Form Builder & Validator</title>
+
+  <style>
+    /* ======= Animated Background ======= */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #6a11cb, #2575fc, #ff6f91);
+      background-size: 600% 600%;
+      animation: gradientAnimation 12s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ======= Glassmorphism Card ======= */
+    .container {
+      width: 90%;
+      max-width: 550px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      color: white;
+      transition: all 0.5s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+    }
+
+    /* ======= Header ======= */
+    h1 {
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+
+    /* ======= Buttons ======= */
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      margin: 6px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+    }
+
+    #submitBtn {
+      width: 100%;
+      margin-top: 15px;
+      background: linear-gradient(135deg, #34d399, #059669);
+    }
+
+    #submitBtn:hover {
+      background: linear-gradient(135deg, #059669, #34d399);
+    }
+
+    /* ======= Form Fields ======= */
+    input,
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      margin-bottom: 18px;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #00eaff;
+      box-shadow: 0 0 10px rgba(0, 234, 255, 0.6);
+    }
+
+    .invalid {
+      border-color: #ff4d4d !important;
+      background: rgba(255, 77, 77, 0.1);
+      box-shadow: 0 0 10px rgba(255, 77, 77, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    .error-msg {
+      font-size: 14px;
+      color: #ffb3b3;
+      margin-top: -12px;
+      margin-bottom: 8px;
+      transition: opacity 0.3s ease;
+    }
+
+    /* ======= Mode Toggle ======= */
+    .toggle-btn {
+      float: right;
+      background: transparent;
+      border: 2px solid #fff;
+      border-radius: 50px;
+      padding: 6px 14px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ======= Responsive ======= */
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="container">
+    <button class="toggle-btn" onclick="toggleMode()">🌗 Mode</button>
+    <h1>Dynamic Form Builder</h1>
+
+    <div id="buttonArea">
+      <button class="btn" onclick="addField('text')">Add Text Field</button>
+      <button class="btn" onclick="addField('email')">Add Email Field</button>
+      <button class="btn" onclick="addField('dropdown')">Add Dropdown</button>
+    </div>
+
+    <form id="formArea"></form>
+    <button class="btn" id="submitBtn" onclick="validateForm(event)">Submit</button>
+  </div>
+
+  <script>
+    let fieldCount = 0;
+    let darkMode = false;
+
+    // ✅ Function to Add Fields Dynamically
+    function addField(type) {
+      const formArea = document.getElementById("formArea");
+      const wrapper = document.createElement("div");
+      wrapper.classList.add("field-group");
+
+      switch (type) {
+        case "text":
+          wrapper.innerHTML = `
+            <input type="text" placeholder="Enter your text" id="field${++fieldCount}" data-type="text">
+          `;
+          break;
+
+        case "email":
+          wrapper.innerHTML = `
+            <input type="email" placeholder="Enter your email" id="field${++fieldCount}" data-type="email">
+          `;
+          break;
+
+        case "dropdown":
+          wrapper.innerHTML = `
+            <select id="field${++fieldCount}" data-type="dropdown">
+              <option value="">Select an option</option>
+              <option value="Option 1">Option 1</option>
+              <option value="Option 2">Option 2</option>
+              <option value="Option 3">Option 3</option>
+            </select>
+          `;
+          break;
+
+        default:
+          console.error("Invalid field type");
+      }
+
+      formArea.appendChild(wrapper);
+    }
+
+    // ✅ Validation with try...catch
+    function validateForm(event) {
+      event.preventDefault();
+      const fields = document.querySelectorAll("#formArea input, #formArea select");
+      let isValid = true;
+
+      try {
+        fields.forEach(field => {
+          field.classList.remove("invalid");
+          const type = field.getAttribute("data-type");
+          const value = field.value.trim();
+
+          switch (type) {
+            case "text":
+              if (value === "") throw { field, message: "Text field cannot be empty." };
+              break;
+
+            case "email":
+              // ✅ Fixed email regex for correct validation
+              const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (!emailPattern.test(value)) throw { field, message: "Invalid email format." };
+              break;
+
+            case "dropdown":
+              if (value === "") throw { field, message: "Please select a dropdown option." };
+              break;
+          }
+        });
+
+
+        alert("🎉 Form submitted successfully!");
+      } catch (error) {
+        isValid = false;
+        error.field.classList.add("invalid");
+
+        const errorMsg = document.createElement("div");
+        errorMsg.classList.add("error-msg");
+        errorMsg.textContent = error.message;
+
+        error.field.insertAdjacentElement("afterend", errorMsg);
+      }
+
+      return isValid;
+    }
+
+    // ✅ Dark/Light Mode Toggle
+    function toggleMode() {
+      const container = document.getElementById("container");
+      darkMode = !darkMode;
+
+      if (darkMode) {
+        container.style.background = "rgba(0,0,0,0.4)";
+        container.style.color = "#fff";
+      } else {
+        container.style.background = "rgba(255,255,255,0.15)";
+        container.style.color = "#fff";
+      }
+    }
+  </script>
+</body>
+</html>
